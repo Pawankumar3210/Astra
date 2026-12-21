@@ -605,15 +605,6 @@ export const portfolio: Portfolio = {
   ],
   journey: [
     {
-      id: 'entryfy',
-      period: 'May 2026',
-      title: 'EntryFy event ticketing platform',
-      description:
-        'Built a five-member Software Testing mini-project for event registration, QR ticketing, role-based workflows, and documented automated test evidence.',
-      category: 'project',
-      href: 'https://github.com/Pawankumar3210/Entryfy',
-    },
-    {
       id: 'wisdom-vault',
       period: 'May 2026 – Oct 2026',
       title: 'Wisdom Vault with Team Udbhav',
@@ -693,6 +684,15 @@ export const portfolio: Portfolio = {
         'Trained and evaluated a U-Net on 38-Cloud satellite imagery, then served it through a FastAPI service and a React analysis workspace with measured test results.',
       category: 'project',
       href: 'https://github.com/Pawankumar3210/StratoSense',
+    },
+    {
+      id: 'entryfy',
+      period: 'Nov 2026 – Dec 2026',
+      title: 'EntryFy event ticketing platform',
+      description:
+        'Built a five-member Software Testing mini-project for event registration, QR ticketing, role-based workflows, and documented automated test evidence.',
+      category: 'project',
+      href: 'https://github.com/Pawankumar3210/Entryfy',
     },
     {
       id: 'dsa',

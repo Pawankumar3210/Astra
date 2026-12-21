@@ -31,6 +31,8 @@ describe('portfolio content', () => {
     expect(journey.has('github-start')).toBe(false)
     expect(journey.has('stratosense')).toBe(true)
     expect(journey.has('ghostreader')).toBe(true)
+    expect(journey.has('entryfy')).toBe(true)
+    expect(journey.get('entryfy')?.period).toBe('Nov 2026 – Dec 2026')
     expect(journey.get('next-orbit')?.title).toBe('Future focus')
     expect(journey.get('dsa')?.period).toBe('Present')
     expect(journey.get('doxdock')?.title).toBe('DoxDock open-source contributions')
