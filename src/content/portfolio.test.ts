@@ -2,32 +2,53 @@ import { describe, expect, it } from 'vitest'
 import { portfolio, publicContact } from './portfolio'
 
 describe('portfolio content', () => {
-  it('features the required missions and omits PuzzleFlow', () => {
+  it('features the required missions and omits retired work', () => {
     const titles = portfolio.projects.map((project) => project.title)
     expect(titles).toEqual([
+      'StratoSense',
       'ResuMint',
+      'Ghost Reader',
       'Wisdom Vault',
       'DoxDock',
       'RepoWarp',
-      'BioScope',
-      'ResQChain',
-      'TenderTrace AI',
+      'EntryFy',
     ])
-    expect(JSON.stringify(portfolio)).not.toMatch(/PuzzleFlow/i)
+    expect(portfolio.projects.map((project) => project.missionId)).toEqual([
+      'AST-01',
+      'AST-02',
+      'AST-03',
+      'AST-04',
+      'AST-05',
+      'AST-06',
+      'AST-07',
+    ])
+    const content = JSON.stringify(portfolio)
+    expect(content).not.toMatch(/PuzzleFlow|ResQChain|TenderTrace/i)
   })
 
-  it('credits Team Udbhav and keeps journey wording professional', () => {
-    for (const id of ['resqchain', 'tendertrace']) {
-      const project = portfolio.projects.find((item) => item.id === id)
-      expect(project?.role).toContain('Team Udbhav')
-    }
-
+  it('keeps the journey focused on evidence-backed work', () => {
     const journey = new Map(portfolio.journey.map((item) => [item.id, item]))
+    expect(journey.has('github-start')).toBe(false)
+    expect(journey.has('stratosense')).toBe(true)
+    expect(journey.has('ghostreader')).toBe(true)
+    expect(journey.get('next-orbit')?.title).toBe('Future focus')
     expect(journey.get('dsa')?.period).toBe('Present')
     expect(journey.get('doxdock')?.title).toBe('DoxDock open-source contributions')
     expect(journey.get('doxdock')?.title).not.toMatch(/\bten\b|\d+\s+merged/i)
     expect(journey.get('doxdock')?.period).toBe('Aug 2026 – Present')
     expect(journey.get('slug')?.period).toBe('May 2026 – Present')
+
+    const weight = (period: string) => {
+      if (period === 'Present') return 99999
+      if (period === 'Next') return 100000
+      const month = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})/.exec(period)
+      if (!month) return 0
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      return Number(month[2]) * 12 + months.indexOf(month[1])
+    }
+    const periods = portfolio.journey.map((item) => weight(item.period))
+    const sorted = [...periods].sort((a, b) => a - b)
+    expect(periods).toEqual(sorted)
   })
 
   it('does not publish empty contact destinations', () => {
@@ -50,7 +71,6 @@ describe('portfolio content', () => {
       'education',
       'opensource',
       'hackathon',
-      'milestone',
       'future',
     ]) {
       expect(categories.has(category as (typeof portfolio.journey)[number]['category'])).toBe(true)

@@ -203,8 +203,52 @@ export const portfolio: Portfolio = {
   ],
   projects: [
     {
-      id: 'resumint',
+      id: 'stratosense',
       missionId: 'AST-01',
+      title: 'StratoSense',
+      shortDescription:
+        'Satellite cloud segmentation for Landsat 8 imagery, with a measured U-Net model and a React analysis workspace.',
+      problem:
+        'Cloud cover determines whether a satellite scene is usable. Manual inspection is slow and inconsistent, while published coverage numbers are often reported without saying how nodata pixels were handled.',
+      solution:
+        'StratoSense segments four-band Red, Green, Blue, and Near-Infrared imagery with a U-Net trained on 38-Cloud. It validates band order, runs overlapping tiled inference, excludes nodata from coverage, and reports results in a FastAPI-backed React workspace with scene comparison and exports.',
+      role: 'Open-source project in a public GitHub repository, developed with StratoSense contributors across the ML pipeline, API, and client workspace.',
+      featured: true,
+      technologies: [
+        'Python',
+        'PyTorch',
+        'U-Net',
+        'FastAPI',
+        'React',
+        'TypeScript',
+      ],
+      features: [
+        'Four-band 16-bit Landsat input with explicit band-order and nodata validation',
+        'U-Net trained and evaluated on the real 38-Cloud dataset with scene-level splits',
+        'Valid-pixel scene-average IoU 0.6959 and Dice 0.7952 on the 20 official test scenes',
+        'FastAPI prediction service with thresholds, image previews, and five export formats',
+        'React workspace with zoom, comparison slider, coverage analytics, and session history',
+        'Documented limitations: no calibrated probabilities, no shadow modelling, no public hosting yet',
+      ],
+      repositoryUrl: 'https://github.com/Pawankumar3210/StratoSense',
+      liveUrl: '',
+      screenshot: '/projects/stratosense.jpg',
+      architecture: [
+        { label: 'Four-band input', detail: 'GeoTIFF validation confirms R, G, B, NIR order and masks nodata.' },
+        { label: 'U-Net inference', detail: 'Overlapping 384 px tiles are blended into per-pixel cloud scores.' },
+        { label: 'FastAPI service', detail: 'Prediction, threshold recompute, metrics, and checked exports.' },
+        { label: 'React workspace', detail: 'Mask reveal, comparison slider, coverage analytics, and history.' },
+      ],
+      contributions: [],
+      visual: {
+        code: 'CLOUD.SEG',
+        caption: 'Satellite cloud-segmentation workspace',
+        accent: 'aurora',
+      },
+    },
+    {
+      id: 'resumint',
+      missionId: 'AST-02',
       title: 'ResuMint',
       shortDescription:
         'A privacy-first résumé builder that helps students create ATS-friendly resumes in the browser.',
@@ -213,7 +257,7 @@ export const portfolio: Portfolio = {
       solution:
         'ResuMint keeps editing, preview, and export on the client. People can build, import, and download a professional resume without login, ads, or watermarks.',
       role: 'Built with Team Udbhav. Work spans product design, the builder experience, and client-side export flows.',
-      featured: true,
+      featured: false,
       technologies: [
         'Next.js',
         'TypeScript',
@@ -244,8 +288,51 @@ export const portfolio: Portfolio = {
       },
     },
     {
+      id: 'ghostreader',
+      missionId: 'AST-03',
+      title: 'Ghost Reader',
+      shortDescription:
+        'A local-first reading workspace that turns public articles, e-paper pages, and uploaded documents into calm, citable editions.',
+      problem:
+        'Reading public web content and personal documents often means juggling noisy pages, unclear access boundaries, and tools that hide where content came from.',
+      solution:
+        'Ghost Reader extracts public articles with transparent access verdicts, preserves source evidence, supports e-paper page discovery, and converts PDFs or images into readable editions. Saved editions, notes, and exports stay local to the browser.',
+      role: 'Built as an independent project across the reader interface, extraction flow, and local-first library.',
+      featured: false,
+      technologies: [
+        'Next.js',
+        'TypeScript',
+        'FastAPI',
+        'Python',
+        'IndexedDB',
+        'Tesseract OCR',
+      ],
+      features: [
+        'Safe article extraction with explicit access verdicts and source evidence',
+        'Reader and newspaper views with shared themes and print-ready output',
+        'Public e-paper page discovery with an in-browser PDF export flow',
+        'PDF and image OCR for uploaded documents, including English and Kannada packs',
+        'Local-first library for saved editions, notes, tags, and JSON backup',
+      ],
+      repositoryUrl: 'https://github.com/Pawankumar3210/GhostReader',
+      liveUrl: 'https://myghostreader.vercel.app',
+      screenshot: '/projects/ghostreader.jpg',
+      architecture: [
+        { label: 'Next.js reader', detail: 'Article, newspaper, and document workspaces in the browser.' },
+        { label: 'FastAPI service', detail: 'Validation, extraction, access assessment, and image proxying.' },
+        { label: 'OCR pipeline', detail: 'Preserves PDF text and runs Tesseract only where needed.' },
+        { label: 'Local library', detail: 'IndexedDB stores saved editions, notes, and backups on-device.' },
+      ],
+      contributions: [],
+      visual: {
+        code: 'READ.EDITION',
+        caption: 'Reader and e-paper workspace',
+        accent: 'violet',
+      },
+    },
+    {
       id: 'wisdom-vault',
-      missionId: 'AST-02',
+      missionId: 'AST-04',
       title: 'Wisdom Vault',
       shortDescription:
         'A mobile-first academic vault for notes, question banks, and previous-year papers.',
@@ -280,7 +367,7 @@ export const portfolio: Portfolio = {
     },
     {
       id: 'doxdock',
-      missionId: 'AST-03',
+      missionId: 'AST-05',
       title: 'DoxDock',
       shortDescription:
         'Open-source, offline-first PDF and image utilities that never upload your files.',
@@ -354,7 +441,7 @@ export const portfolio: Portfolio = {
     },
     {
       id: 'repowarp',
-      missionId: 'AST-04',
+      missionId: 'AST-06',
       title: 'RepoWarp',
       shortDescription:
         'A 3D time-travel workspace for exploring how a GitHub repository evolved, commit by commit.',
@@ -397,139 +484,46 @@ export const portfolio: Portfolio = {
       },
     },
     {
-      id: 'bioscope',
-      missionId: 'AST-05',
-      title: 'BioScope',
-      shortDescription:
-        'A cinematic disease-intelligence dashboard for exploring global cases, regional risk, and outbreak scenarios.',
-      problem:
-        'Disease-surveillance information is often split across static charts and disconnected screens, which makes it harder to see how regions, case counts, and trends relate.',
-      solution:
-        'BioScope brings the experience into one multi-page React interface: a global summary, statistics, a disease heatmap, trend charts, prediction screens, uploads, reports, and a research view.',
-      role:
-        'Built the front-end product: dashboard structure, chart components, routing, theming, and the animated visual layer. The public demo uses mock data and presentation-layer prediction flows.',
-      featured: false,
-      technologies: [
-        'React',
-        'Vite',
-        'Tailwind CSS',
-        'Recharts',
-        'Framer Motion',
-        'React Three Fiber',
-      ],
-      features: [
-        'Dashboard, statistics, prediction, upload, reports, heatmap, and research views',
-        'Recharts donut, bar, and time-series visualizations',
-        'Regional disease heatmap with interactive detail',
-        'Glass UI, particle field, and light/dark theme support',
-        'Clearly labelled demo data rather than claimed live surveillance',
-      ],
-      repositoryUrl: 'https://github.com/Pawankumar3210/BioScope',
-      liveUrl: 'https://bioscope-blue.vercel.app',
-      screenshot: '/projects/bioscope.jpg',
-      architecture: [
-        { label: 'Demo dataset', detail: 'Clearly labelled mock surveillance data.' },
-        { label: 'Client aggregation', detail: 'Case, region, and trend views derived in React.' },
-        { label: 'Visualization layer', detail: 'Recharts charts, heatmap, and scenario screens.' },
-      ],
-      contributions: [],
-      visual: {
-        code: 'GLOBAL.SCAN',
-        caption: 'Mission poster — not a product screenshot',
-        accent: 'cyan',
-      },
-    },
-    {
-      id: 'resqchain',
-      missionId: 'AST-06',
-      title: 'ResQChain',
-      shortDescription:
-        'An AI-assisted emergency logistics HUD for prioritizing deliveries, routing around disruptions, and predicting supply-chain risk.',
-      problem:
-        'Emergency responders need to move critical supplies through routes that can fail without warning, while juggling competing priorities and incomplete information.',
-      solution:
-        'ResQChain ranks urgent deliveries, finds the safest path with Dijkstra routing, detects disruptions, and adds Gemini risk analysis with a rule-based fallback so the console remains useful when AI is unavailable.',
-      role:
-        'Built with Team Udbhav. Work spans the React operations HUD, FastAPI backend, priority and routing logic, Gemini integration, fallback states, and deployment.',
-      featured: false,
-      technologies: [
-        'React',
-        'FastAPI',
-        'Python',
-        'Google Gemini',
-        'Firebase',
-        'Dijkstra routing',
-        'Vercel',
-        'Railway',
-      ],
-      features: [
-        'Delivery-priority engine for urgency and criticality',
-        'Dijkstra route selection with rerouting around blocked or risky paths',
-        'Gemini risk prediction with a rule-based fallback mode',
-        'JARVIS-style operations HUD with live status and an activity log',
-      ],
-      repositoryUrl: 'https://github.com/Pawankumar3210/ResQChain',
-      liveUrl: 'https://resqchain-omega.vercel.app',
-      screenshot: '/projects/resqchain.jpg',
-      architecture: [
-        { label: 'React HUD', detail: 'Delivery priorities, live status, and activity log.' },
-        { label: 'FastAPI service', detail: 'Priority and routing endpoints.' },
-        { label: 'Dijkstra router', detail: 'Safest path with disruption rerouting.' },
-        { label: 'Gemini + fallback', detail: 'Risk analysis with a rule-based backup.' },
-        { label: 'Firebase data', detail: 'Shared operational state and deployment.' },
-      ],
-      contributions: [],
-      visual: {
-        code: 'EMERGENCY.OPS',
-        caption: 'Emergency logistics operations console',
-        accent: 'cyan',
-      },
-    },
-    {
-      id: 'tendertrace',
+      id: 'entryfy',
       missionId: 'AST-07',
-      title: 'TenderTrace AI',
+      title: 'EntryFy',
       shortDescription:
-        'An explainable AI tender-evaluation platform that extracts eligibility criteria and audits every procurement verdict.',
+        'An event registration and smart-ticketing platform with QR check-in, organizer workflows, and a testing-first delivery record.',
       problem:
-        'Government tender review is document-heavy, repetitive, and difficult to audit when eligibility decisions are buried across tender PDFs and bidder submissions.',
+        'Event registration, payment confirmation, ticket delivery, and door check-in are often split across tools, which makes overbooking, duplicate scans, and unclear attendee state hard to control.',
       solution:
-        'TenderTrace extracts eligibility criteria, evaluates bidder evidence, labels each verdict with source reasoning and confidence, flags ambiguous cases for human review, and exports an audit-ready report.',
-      role:
-        'Built with Team Udbhav. Work spans the React interface, FastAPI/Gemini evaluation flow, criteria extraction, explainable verdicts, side-by-side comparison, PDF reports, and fallback handling.',
+        'EntryFy handles discovery, booking, simulated payments, QR ticketing, and organizer check-in in one Next.js and Supabase system. Business rules are enforced in the database, and the project ships with documented test plans, traceability, and automated coverage.',
+      role: 'Built as a five-member Software Testing mini-project, with work across the product flow, database rules, and test evidence.',
       featured: false,
       technologies: [
-        'React',
-        'FastAPI',
-        'Python',
-        'Google Gemini',
-        'PyMuPDF',
-        'ReportLab',
-        'Vercel',
-        'Hugging Face Spaces',
+        'Next.js',
+        'TypeScript',
+        'Supabase',
+        'PostgreSQL',
+        'Playwright',
+        'Vitest',
       ],
       features: [
-        'Tender-PDF criteria extraction for turnover, certifications, experience, and compliance',
-        'Explainable eligible, not-eligible, and needs-review verdicts with source evidence',
-        'Mandatory versus optional criteria and side-by-side bidder comparison',
-        'Confidence scores, audit trail, and downloadable PDF evaluation reports',
-        'Ambiguous and scanned documents are flagged for human review',
+        'Event discovery, booking, waitlist, coupons, and simulated payment flows',
+        'QR tickets with exactly-once check-in and live organizer counters',
+        'Role-based attendee, organizer, and admin workflows with protected routes',
+        'Row-level security and database-enforced booking rules to prevent overbooking',
+        'Documented test plan, traceability matrix, defects, and automated E2E/database tests',
       ],
-      repositoryUrl: 'https://github.com/Pawankumar3210/TenderTraceAI',
-      liveUrl: 'https://tendertrace.vercel.app',
-      screenshot: '/projects/tendertrace.jpg',
+      repositoryUrl: 'https://github.com/Pawankumar3210/Entryfy',
+      liveUrl: '',
+      screenshot: '/projects/entryfy.jpg',
       architecture: [
-        { label: 'React workspace', detail: 'Tender and bidder document intake.' },
-        { label: 'FastAPI service', detail: 'Extraction and evaluation orchestration.' },
-        { label: 'PyMuPDF', detail: 'Eligibility criteria extracted from tender PDFs.' },
-        { label: 'Gemini + evidence', detail: 'Verdicts, source reasoning, confidence, and review flags.' },
-        { label: 'ReportLab', detail: 'Audit-ready PDF reports and comparison output.' },
+        { label: 'Next.js app', detail: 'Attendee, organizer, and admin flows in the App Router.' },
+        { label: 'Supabase auth/data', detail: 'PostgreSQL, auth, storage, and row-level security.' },
+        { label: 'Booking rules', detail: 'Atomic reservations, holds, waitlist offers, and QR ticket state.' },
+        { label: 'Test evidence', detail: 'Vitest, Playwright, traceability, and defect records in-repo.' },
       ],
       contributions: [],
       visual: {
-        code: 'TENDER.AUDIT',
-        caption: 'Explainable procurement evaluation console',
-        accent: 'violet',
+        code: 'ENTRY.PASS',
+        caption: 'Event registration and ticketing workspace',
+        accent: 'cyan',
       },
     },
   ],
@@ -539,9 +533,9 @@ export const portfolio: Portfolio = {
       title: 'Programming Languages',
       shortTitle: 'Languages',
       items: [
-        { name: 'JavaScript', context: 'Application logic across ResuMint, Wisdom Vault, DoxDock, and BioScope.' },
-        { name: 'TypeScript', context: 'Typed product and data flows in ResuMint, AeroInsight, and RepoWarp.' },
-        { name: 'Python', context: 'Data and ML-adjacent work in AeroInsight, plus FastAPI services for ResQChain and TenderTrace AI.' },
+        { name: 'JavaScript', context: 'Application logic across ResuMint, Wisdom Vault, and DoxDock.' },
+        { name: 'TypeScript', context: 'Typed product and data flows in ResuMint, AeroInsight, RepoWarp, and EntryFy.' },
+        { name: 'Python', context: 'Model training and evaluation in StratoSense, data analysis in AeroInsight, and FastAPI services.' },
         { name: 'HTML & CSS', context: 'Semantic structure and custom visual systems.' },
       ],
     },
@@ -550,12 +544,11 @@ export const portfolio: Portfolio = {
       title: 'Frontend Development',
       shortTitle: 'Frontend',
       items: [
-        { name: 'React', context: 'Component architecture across ResuMint, Wisdom Vault, RepoWarp, BioScope, ResQChain, and TenderTrace AI.' },
-        { name: 'Next.js', context: 'ResuMint app routing, theming, and client workflows.' },
+        { name: 'React', context: 'Component architecture across StratoSense, ResuMint, Wisdom Vault, and RepoWarp.' },
+        { name: 'Next.js', context: 'ResuMint and EntryFy app routing, theming, and product workflows.' },
         { name: 'Tailwind CSS', context: 'Design-token-driven layouts and theming.' },
         { name: 'Framer Motion', context: 'Restrained motion in product and portfolio interfaces.' },
-        { name: 'Three.js / React Three Fiber', context: '3D commit history in RepoWarp and ambient visuals in BioScope.' },
-        { name: 'Recharts', context: 'Dashboard charts and regional trend views in BioScope.' },
+        { name: 'Three.js / React Three Fiber', context: '3D commit history in RepoWarp.' },
       ],
     },
     {
@@ -563,10 +556,8 @@ export const portfolio: Portfolio = {
       title: 'Backend and Data',
       shortTitle: 'Backend',
       items: [
-        { name: 'Supabase', context: 'Auth-adjacent admin access, Postgres, and file storage for Wisdom Vault.' },
-        { name: 'FastAPI', context: 'Python APIs for ResQChain emergency routing and TenderTrace AI evaluation.' },
-        { name: 'Google Gemini', context: 'Risk prediction and document evaluation, with rule-based fallbacks when AI is unavailable.' },
-        { name: 'PyMuPDF + ReportLab', context: 'Tender document parsing and audit-ready PDF report generation in TenderTrace AI.' },
+        { name: 'Supabase', context: 'Auth, Postgres, storage, and row-level security for Wisdom Vault and EntryFy.' },
+        { name: 'FastAPI', context: 'Prediction, threshold recompute, metrics, and export endpoints in StratoSense.' },
         { name: 'Apache Spark SQL', context: 'Airline review analytics in AeroInsight.' },
         { name: 'REST APIs', context: 'Integrating data services into frontend applications.' },
       ],
@@ -576,8 +567,7 @@ export const portfolio: Portfolio = {
       title: 'Databases',
       shortTitle: 'Databases',
       items: [
-        { name: 'PostgreSQL', context: 'Relational storage via Supabase for academic content.' },
-        { name: 'Firebase', context: 'Emergency logistics data for ResQChain.' },
+        { name: 'PostgreSQL', context: 'Relational storage and database-enforced rules via Supabase.' },
       ],
     },
     {
@@ -586,8 +576,9 @@ export const portfolio: Portfolio = {
       shortTitle: 'Tooling',
       items: [
         { name: 'Git & GitHub', context: 'Version control, public repositories, and pull-request based work.' },
-        { name: 'Vite', context: 'Fast local development and static builds for ASTRA, RepoWarp, and BioScope.' },
-        { name: 'Vercel', context: 'Deployment for ResuMint, Wisdom Vault, RepoWarp, BioScope, ResQChain, and TenderTrace AI.' },
+        { name: 'Vite', context: 'Fast local development and static builds for ASTRA and RepoWarp.' },
+        { name: 'Vercel', context: 'Deployment for ResuMint, Wisdom Vault, and RepoWarp.' },
+        { name: 'Playwright / Vitest', context: 'End-to-end and database-layer test coverage for EntryFy.' },
         { name: 'npm', context: 'Package management and project scripts.' },
       ],
     },
@@ -597,7 +588,6 @@ export const portfolio: Portfolio = {
       shortTitle: 'Foundations',
       items: [
         { name: 'Data structures & algorithms', context: 'Ongoing practice in a public DSA repository.' },
-        { name: 'Dijkstra routing', context: 'Graph-based safest-path selection for emergency deliveries in ResQChain.' },
         { name: 'Client-side architecture', context: 'Privacy-preserving apps that run without a custom backend.' },
       ],
     },
@@ -607,6 +597,7 @@ export const portfolio: Portfolio = {
       shortTitle: 'Emerging',
       items: [
         { name: 'AI / ML', context: 'Exploring pretrained transformers for review classification in AeroInsight.' },
+        { name: 'PyTorch / U-Net', context: 'Cloud segmentation in StratoSense, trained and evaluated on 38-Cloud scenes.' },
         { name: 'Data-intensive systems', context: 'Learning how larger datasets are queried and presented.' },
         { name: 'Space technology', context: 'A horizon I want to study, not a completed body of work.' },
       ],
@@ -614,13 +605,13 @@ export const portfolio: Portfolio = {
   ],
   journey: [
     {
-      id: 'github-start',
-      period: '2024',
-      title: 'Joined GitHub',
+      id: 'entryfy',
+      period: 'May 2026',
+      title: 'EntryFy event ticketing platform',
       description:
-        'Created a public GitHub profile and started learning in the open, where work can be reviewed and improved.',
-      category: 'milestone',
-      href: 'https://github.com/Pawankumar3210',
+        'Built a five-member Software Testing mini-project for event registration, QR ticketing, role-based workflows, and documented automated test evidence.',
+      category: 'project',
+      href: 'https://github.com/Pawankumar3210/Entryfy',
     },
     {
       id: 'wisdom-vault',
@@ -632,31 +623,13 @@ export const portfolio: Portfolio = {
       href: 'https://github.com/Pawankumar3210/WisdomVault',
     },
     {
-      id: 'resqchain',
-      period: 'Apr 2026',
-      title: 'ResQChain emergency logistics',
+      id: 'slug',
+      period: 'May 2026 – Present',
+      title: 'Organization Lead, SLUG',
       description:
-        'Built with Team Udbhav — an AI-assisted emergency logistics HUD that prioritizes deliveries, routes around disruptions with Dijkstra, and adds Gemini risk analysis with a rule-based fallback.',
-      category: 'project',
-      href: 'https://github.com/Pawankumar3210/ResQChain',
-    },
-    {
-      id: 'bioscope',
-      period: 'May 2026',
-      title: 'BioScope disease-intelligence dashboard',
-      description:
-        'Built a cinematic front-end for exploring global disease metrics, regional heatmaps, and prediction scenarios with mock data.',
-      category: 'project',
-      href: 'https://github.com/Pawankumar3210/BioScope',
-    },
-    {
-      id: 'tendertrace',
-      period: 'May 2026',
-      title: 'TenderTrace AI procurement audit',
-      description:
-        'Built with Team Udbhav — an explainable tender-evaluation flow that extracts eligibility criteria, evaluates bidders with source evidence and confidence, and exports audit-ready reports.',
-      category: 'project',
-      href: 'https://github.com/Pawankumar3210/TenderTraceAI',
+        'Lead the Sapthagiri Libre-Software Users Group, organizing Linux and open-source workshops, hackathons, and student sessions.',
+      category: 'opensource',
+      href: 'https://www.linkedin.com/company/sapthagiri-libre-software-users-group',
     },
     {
       id: 'doxdock',
@@ -704,6 +677,24 @@ export const portfolio: Portfolio = {
       href: 'https://github.com/Pawankumar3210/RepoWarp',
     },
     {
+      id: 'ghostreader',
+      period: 'Nov 2026',
+      title: 'Ghost Reader reading workspace',
+      description:
+        'Built a local-first reader for public articles, e-paper pages, and uploaded documents, with transparent access verdicts, OCR, and on-device library storage.',
+      category: 'project',
+      href: 'https://github.com/Pawankumar3210/GhostReader',
+    },
+    {
+      id: 'stratosense',
+      period: 'Nov 2026',
+      title: 'StratoSense cloud segmentation',
+      description:
+        'Trained and evaluated a U-Net on 38-Cloud satellite imagery, then served it through a FastAPI service and a React analysis workspace with measured test results.',
+      category: 'project',
+      href: 'https://github.com/Pawankumar3210/StratoSense',
+    },
+    {
       id: 'dsa',
       period: 'Present',
       title: 'CSE study and structured DSA practice',
@@ -713,20 +704,11 @@ export const portfolio: Portfolio = {
       href: 'https://github.com/Pawankumar3210/DSA',
     },
     {
-      id: 'slug',
-      period: 'May 2026 – Present',
-      title: 'Organization Lead, SLUG',
-      description:
-        'Lead the Sapthagiri Libre-Software Users Group, organizing Linux and open-source workshops, hackathons, and student sessions.',
-      category: 'opensource',
-      href: 'https://www.linkedin.com/company/sapthagiri-libre-software-users-group',
-    },
-    {
       id: 'next-orbit',
       period: 'Next',
-      title: 'The next orbit',
+      title: 'Future focus',
       description:
-        'Stronger software engineering, applied AI/ML, data-intensive systems, deeper open source, and space technology.',
+        'Continued work in software engineering, applied AI/ML, data-intensive systems, open source, and space technology.',
       category: 'future',
       href: '#trajectory',
     },
@@ -746,7 +728,7 @@ export const portfolio: Portfolio = {
       shortLabel: 'AI / ML',
       description:
         'I am learning how models can sit beside real products, starting with classification and analysis rather than claiming production ML expertise.',
-      related: 'AeroInsight is an early experiment in this direction.',
+      related: 'AeroInsight and StratoSense are early experiments in this direction.',
     },
     {
       id: 'data',

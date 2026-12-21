@@ -160,7 +160,7 @@ export function ConstellationTimeline() {
           id="journey-heading"
           kicker="05 · Flight log"
           title="A constellation of real work"
-          description="Follow the public trail from a first GitHub profile through shipped projects, merged open-source contributions, hackathon work, and the next orbit. Only milestones with evidence are plotted."
+          description="A dated record of shipped projects, open-source contributions, hackathon work, and ongoing study. Every milestone links to public evidence."
         />
 
         <div className="journey-filter">

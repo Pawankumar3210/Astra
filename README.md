@@ -18,7 +18,7 @@ ASTRA is a static React site built around a cinematic orbital interface: a theme
 
 - Dark/light theme with system preference detection and `localStorage` persistence
 - Seven sections: Home, About, Projects, Tech Stack, Journey, Trajectory, Contact
-- Real screenshots and verified public links for ResuMint, Wisdom Vault, DoxDock, RepoWarp, BioScope, ResQChain, and TenderTrace AI
+- Real screenshots and verified public links for StratoSense, ResuMint, Ghost Reader, Wisdom Vault, DoxDock, RepoWarp, and EntryFy
 - Accessible project dialogs with focus trapping and Escape-to-close
 - Typed hero motto, smooth section navigation with an arrival scan, and reduced-motion fallbacks
 - Animated contact orbit with label-only GitHub, LinkedIn, and Email channels
@@ -65,13 +65,13 @@ Leave a URL empty to omit it from the public interface. Never add invented metri
 
 Project preview images are stored in `public/projects/`:
 
+- `stratosense.jpg`
 - `resumint.jpg`
+- `ghostreader.jpg`
 - `wisdom-vault.jpg`
 - `doxdock.jpg`
 - `repowarp.jpg`
-- `bioscope.jpg`
-- `resqchain.jpg`
-- `tendertrace.jpg`
+- `entryfy.jpg`
 
 Social preview assets are `public/og-image.jpg` and `public/apple-touch-icon.png`.
 
@@ -107,7 +107,7 @@ The production origin is `https://pawankumarg.vercel.app`. Canonical, Open Graph
 
 - The public email is `pawankumarg881156@gmail.com`; the downloadable résumé is `public/pawan-kumar-g-resume.pdf`.
 - The public LinkedIn URL is `https://www.linkedin.com/in/pawan-kumar-g/`.
-- BioScope’s public demo uses mock data and presentation-layer prediction flows; it does not claim live surveillance or a production ML model.
-- ResQChain and TenderTrace AI screenshots reflect their deployed interfaces; their live backends may be unavailable independently of this static portfolio.
+- EntryFy has no public demo URL in the repository metadata; its mission file links to the repository and its screenshot comes from the project’s documented local demo captures.
+- StratoSense has no public hosting yet, so its mission file links to the repository rather than a live demo. Its reported IoU and Dice values come from the project README's measured 38-Cloud test results.
 - Project repositories, live demos, and the ten DoxDock pull requests were checked when the content was written.
 - The site has no analytics, backend, or third-party data collection. Theme preference is the only persisted browser value.
