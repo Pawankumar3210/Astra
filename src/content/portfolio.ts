@@ -382,7 +382,7 @@ export const portfolio: Portfolio = {
       problem:
         'Everyday document tasks often require sending sensitive files to an unknown converter. That is a poor default for contracts, scans, and personal records.',
       solution:
-        'DoxDock runs merge, split, compress, conversion, and related tools entirely in the browser. I contribute focused image and document utilities on top of that privacy-first foundation.',
+        'DoxDock runs merge, split, compress, conversion, and related tools entirely in the browser. I contributed focused image and document utilities on top of that privacy-first foundation.',
       role: 'Open-source contributor to DoxDock. Public pull requests added new client-side document and image tools on the privacy-first, in-browser foundation.',
       featured: false,
       technologies: ['JavaScript', 'Browser APIs', 'PWA', 'pdf.js'],
@@ -632,7 +632,7 @@ export const portfolio: Portfolio = {
     },
     {
       id: 'doxdock',
-      period: 'Aug 2026 – Present',
+      period: 'Aug 2026 – Sep 2026',
       title: 'DoxDock open-source contributions',
       description:
         'Contributed client-side image and document utilities to DoxDock, including collage, palette extraction, OCR, converters, and a document scanner.',

@@ -37,7 +37,7 @@ describe('portfolio content', () => {
     expect(journey.get('dsa')?.period).toBe('Present')
     expect(journey.get('doxdock')?.title).toBe('DoxDock open-source contributions')
     expect(journey.get('doxdock')?.title).not.toMatch(/\bten\b|\d+\s+merged/i)
-    expect(journey.get('doxdock')?.period).toBe('Aug 2026 – Present')
+    expect(journey.get('doxdock')?.period).toBe('Aug 2026 – Sep 2026')
     expect(journey.get('slug')?.period).toBe('May 2026 – Present')
 
     const weight = (period: string) => {
