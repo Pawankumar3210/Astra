@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 
 const HEADER_GAP = 16
 const ARRIVAL_DURATION = 1200
+const arrivalTimers = new Map<HTMLElement, number>()
 
 export function useSmoothAnchorNavigation() {
   useEffect(() => {
@@ -52,20 +53,35 @@ export function useSmoothAnchorNavigation() {
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
-      if (destination.hasAttribute('tabindex')) {
-        destination.focus({ preventScroll: true })
+      if (!destination.hasAttribute('tabindex')) {
+        destination.setAttribute('tabindex', '-1')
+        destination.addEventListener(
+          'blur',
+          () => destination.removeAttribute('tabindex'),
+          { once: true },
+        )
       }
+      destination.focus({ preventScroll: true })
 
       const arrivalTarget = shell ?? destination
       if (destination.tagName === 'SECTION') {
         arrivalTarget.classList.remove('section-arrival')
         void arrivalTarget.offsetWidth
         arrivalTarget.classList.add('section-arrival')
-        window.setTimeout(() => arrivalTarget.classList.remove('section-arrival'), ARRIVAL_DURATION)
+        window.clearTimeout(arrivalTimers.get(arrivalTarget))
+        const timer = window.setTimeout(() => {
+          arrivalTarget.classList.remove('section-arrival')
+          arrivalTimers.delete(arrivalTarget)
+        }, ARRIVAL_DURATION)
+        arrivalTimers.set(arrivalTarget, timer)
       }
     }
 
     document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
+    return () => {
+      document.removeEventListener('click', onClick)
+      for (const timer of arrivalTimers.values()) window.clearTimeout(timer)
+      arrivalTimers.clear()
+    }
   }, [])
 }
