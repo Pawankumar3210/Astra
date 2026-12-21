@@ -72,7 +72,7 @@ export function ProjectDetails({ project, closing, onClose }: ProjectDetailsProp
         {project.screenshot ? (
           <img
             src={project.screenshot}
-            alt={`${project.title} interface preview`}
+            alt={project.imageAlt}
             width={1200}
             height={750}
             loading="lazy"

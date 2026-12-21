@@ -32,13 +32,9 @@ export type Project = {
   repositoryUrl: string
   liveUrl: string
   screenshot: string
+  imageAlt: string
   contributions: { label: string; href?: string }[]
   architecture: { label: string; detail: string }[]
-  visual: {
-    code: string
-    caption: string
-    accent: 'cyan' | 'violet' | 'aurora'
-  }
 }
 
 export type TechItem = {
@@ -241,6 +237,7 @@ export const portfolio: Portfolio = {
       repositoryUrl: 'https://github.com/Pawankumar3210/StratoSense',
       liveUrl: '',
       screenshot: '/projects/stratosense.jpg',
+      imageAlt: 'StratoSense workspace showing a satellite scene, cloud mask, and coverage analytics',
       architecture: [
         { label: 'Four-band input', detail: 'GeoTIFF validation confirms R, G, B, NIR order and masks nodata.' },
         { label: 'U-Net inference', detail: 'Overlapping 384 px tiles are blended into per-pixel cloud scores.' },
@@ -248,11 +245,6 @@ export const portfolio: Portfolio = {
         { label: 'React workspace', detail: 'Mask reveal, comparison slider, coverage analytics, and history.' },
       ],
       contributions: [],
-      visual: {
-        code: 'CLOUD.SEG',
-        caption: 'Satellite cloud-segmentation workspace',
-        accent: 'aurora',
-      },
     },
     {
       id: 'resumint',
@@ -282,6 +274,7 @@ export const portfolio: Portfolio = {
       repositoryUrl: 'https://github.com/Pawankumar3210/ResuMint',
       liveUrl: 'https://resumintneo.vercel.app/',
       screenshot: '/projects/resumint.jpg',
+      imageAlt: 'ResuMint résumé builder showing the editor and live preview',
       architecture: [
         { label: 'Client editor', detail: 'React and Next.js keep the document state in the browser.' },
         { label: 'Template engine', detail: 'ATS-oriented sections render into a live preview.' },
@@ -289,11 +282,6 @@ export const portfolio: Portfolio = {
         { label: 'Download', detail: 'No account, upload, or remote resume storage.' },
       ],
       contributions: [],
-      visual: {
-        code: 'RESUME.SYS',
-        caption: 'Mission poster — not a product screenshot',
-        accent: 'cyan',
-      },
     },
     {
       id: 'ghostreader',
@@ -325,6 +313,7 @@ export const portfolio: Portfolio = {
       repositoryUrl: 'https://github.com/Pawankumar3210/GhostReader',
       liveUrl: 'https://myghostreader.vercel.app',
       screenshot: '/projects/ghostreader.jpg',
+      imageAlt: 'Ghost Reader workspace showing a formatted article and newspaper view',
       architecture: [
         { label: 'Next.js reader', detail: 'Article, newspaper, and document workspaces in the browser.' },
         { label: 'FastAPI service', detail: 'Validation, extraction, access assessment, and image proxying.' },
@@ -332,11 +321,6 @@ export const portfolio: Portfolio = {
         { label: 'Local library', detail: 'IndexedDB stores saved editions, notes, and backups on-device.' },
       ],
       contributions: [],
-      visual: {
-        code: 'READ.EDITION',
-        caption: 'Reader and e-paper workspace',
-        accent: 'violet',
-      },
     },
     {
       id: 'wisdom-vault',
@@ -360,6 +344,7 @@ export const portfolio: Portfolio = {
       repositoryUrl: 'https://github.com/Pawankumar3210/WisdomVault',
       liveUrl: 'https://wisdomvaultnext.vercel.app',
       screenshot: '/projects/wisdom-vault.jpg',
+      imageAlt: 'Wisdom Vault subject browser with notes and paper listings',
       architecture: [
         { label: 'React client', detail: 'Mobile-first search and subject browsing.' },
         { label: 'Supabase auth', detail: 'Account access and admin permissions.' },
@@ -367,11 +352,6 @@ export const portfolio: Portfolio = {
         { label: 'PDF delivery', detail: 'In-browser viewing and downloads.' },
       ],
       contributions: [],
-      visual: {
-        code: 'ARCHIVE.IDX',
-        caption: 'Mission poster — not a product screenshot',
-        accent: 'violet',
-      },
     },
     {
       id: 'doxdock',
@@ -394,6 +374,7 @@ export const portfolio: Portfolio = {
       repositoryUrl: 'https://github.com/mithun-srinivas/DoxDock',
       liveUrl: 'https://doxdock.vercel.app',
       screenshot: '/projects/doxdock.jpg',
+      imageAlt: 'DoxDock tool grid with local document and image utilities',
       architecture: [
         { label: 'React interface', detail: 'Tool selection and local file handling.' },
         { label: 'Browser engine', detail: 'Image, PDF, OCR, and conversion work runs on-device.' },
@@ -441,11 +422,6 @@ export const portfolio: Portfolio = {
           href: 'https://github.com/mithun-srinivas/DoxDock/pull/216',
         },
       ],
-      visual: {
-        code: 'LOCAL.OPS',
-        caption: 'Mission poster — not a product screenshot',
-        accent: 'aurora',
-      },
     },
     {
       id: 'repowarp',
@@ -478,6 +454,7 @@ export const portfolio: Portfolio = {
       repositoryUrl: 'https://github.com/Pawankumar3210/RepoWarp',
       liveUrl: 'https://repowarp.vercel.app',
       screenshot: '/projects/repowarp.jpg',
+      imageAlt: 'RepoWarp 3D commit workspace with branch lanes and a codebase snapshot',
       architecture: [
         { label: 'GitHub API', detail: 'Public repository and commit history.' },
         { label: 'Commit graph', detail: 'Branches, merges, tags, and snapshots normalized.' },
@@ -485,11 +462,6 @@ export const portfolio: Portfolio = {
         { label: 'Deep links + exports', detail: 'View state, JSON, CSV, and PNG output.' },
       ],
       contributions: [],
-      visual: {
-        code: 'COMMIT.DRIVE',
-        caption: 'Mission poster — not a product screenshot',
-        accent: 'violet',
-      },
     },
     {
       id: 'entryfy',
@@ -521,6 +493,7 @@ export const portfolio: Portfolio = {
       repositoryUrl: 'https://github.com/Pawankumar3210/Entryfy',
       liveUrl: '',
       screenshot: '/projects/entryfy.jpg',
+      imageAlt: 'EntryFy event registration dashboard with ticketing and check-in views',
       architecture: [
         { label: 'Next.js app', detail: 'Attendee, organizer, and admin flows in the App Router.' },
         { label: 'Supabase auth/data', detail: 'PostgreSQL, auth, storage, and row-level security.' },
@@ -528,11 +501,6 @@ export const portfolio: Portfolio = {
         { label: 'Test evidence', detail: 'Vitest, Playwright, traceability, and defect records in-repo.' },
       ],
       contributions: [],
-      visual: {
-        code: 'ENTRY.PASS',
-        caption: 'Event registration and ticketing workspace',
-        accent: 'cyan',
-      },
     },
   ],
   tech: [

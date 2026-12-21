@@ -400,25 +400,6 @@ kbd {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
-.poster-cyan {
-  background:
-    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--cyan) 28%, transparent), transparent 34%),
-    linear-gradient(160deg, var(--navy), var(--surface));
-}
-
-.poster-violet {
-  background:
-    radial-gradient(circle at 12% 80%, color-mix(in srgb, var(--violet) 26%, transparent), transparent 36%),
-    linear-gradient(160deg, var(--navy), var(--surface));
-}
-
-.poster-aurora {
-  background:
-    radial-gradient(circle at 80% 80%, color-mix(in srgb, #5dffb1 16%, transparent), transparent 32%),
-    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--cyan) 22%, transparent), transparent 30%),
-    linear-gradient(160deg, var(--navy), var(--surface));
-}
-
 .mission-badge {
   display: inline-flex;
   align-items: center;

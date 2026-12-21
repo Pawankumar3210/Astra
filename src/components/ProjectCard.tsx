@@ -10,35 +10,6 @@ type ProjectCardProps = {
   onOpen: (project: Project) => void
 }
 
-const POSTER: Record<Project['visual']['accent'], string> = {
-  cyan: 'poster-cyan',
-  violet: 'poster-violet',
-  aurora: 'poster-aurora',
-}
-
-function MissionPoster({ project }: { project: Project }) {
-  return (
-    <div
-      className={cn(
-        'relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[1.1rem] border border-[var(--border)] p-5 sm:p-6',
-        POSTER[project.visual.accent],
-      )}
-    >
-      <div className="absolute inset-0 orbital-grid opacity-40" aria-hidden="true" />
-      <p className="relative font-mono text-[0.65rem] uppercase tracking-[0.22em] text-[var(--accent)]">
-        {project.visual.code}
-      </p>
-      <div className="relative mt-10">
-        <p className="font-display text-3xl tracking-tight sm:text-4xl">{project.title}</p>
-        <p className="mt-3 max-w-sm text-sm text-[var(--text-soft)]">{project.shortDescription}</p>
-      </div>
-      <p className="relative mt-8 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[var(--text-soft)]">
-        {project.visual.caption}
-      </p>
-    </div>
-  )
-}
-
 export function ProjectCard({ project, featured = false, onOpen }: ProjectCardProps) {
   const reduced = usePrefersReducedMotion()
   const cardRef = useRef<HTMLElement>(null)
@@ -78,22 +49,18 @@ export function ProjectCard({ project, featured = false, onOpen }: ProjectCardPr
           featured && 'lg:min-h-[390px]',
         )}
       >
-        {project.screenshot ? (
-          <img
-            src={project.screenshot}
-            alt={`${project.title} interface preview`}
-            width={1200}
-            height={750}
-            loading="lazy"
-            decoding="async"
-            className={cn(
-              'aspect-[16/10] w-full object-cover object-top transition duration-700 ease-out motion-safe:group-hover:scale-[1.018]',
-              featured && 'lg:aspect-auto lg:h-full',
-            )}
-          />
-        ) : (
-          <MissionPoster project={project} />
-        )}
+        <img
+          src={project.screenshot}
+          alt={project.imageAlt}
+          width={1200}
+          height={750}
+          loading="lazy"
+          decoding="async"
+          className={cn(
+            'aspect-[16/10] w-full object-cover object-top transition duration-700 ease-out motion-safe:group-hover:scale-[1.018]',
+            featured && 'lg:aspect-auto lg:h-full',
+          )}
+        />
         <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-3">
           <span className="mission-badge">{project.missionId}</span>
           <span className="mission-badge">

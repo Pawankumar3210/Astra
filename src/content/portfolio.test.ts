@@ -95,6 +95,7 @@ describe('portfolio content', () => {
     expect(new Set(screenshots).size).toBe(screenshots.length)
     for (const project of portfolio.projects) {
       expect(project.screenshot).toMatch(/^\/projects\/.+\.(jpg|png|webp)$/)
+      expect(project.imageAlt.length).toBeGreaterThan(0)
       expect(project.shortDescription.length).toBeGreaterThan(0)
       expect(project.features.length).toBeGreaterThan(0)
     }
