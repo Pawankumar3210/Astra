@@ -87,7 +87,7 @@ export function FutureTrajectory() {
             <SectionHeading
               id="trajectory-heading"
               kicker="06 · Horizon"
-              title="Looking toward the next orbit"
+              title="Future focus"
             />
             <p className="prose-narrow mt-5">
               These are directions of study, not completed achievements. Each one is a destination
@@ -100,7 +100,7 @@ export function FutureTrajectory() {
                   <span>
                     {activeItem
                       ? `Waypoint ${String(activeIndex + 1).padStart(2, '0')}`
-                      : 'Next orbit'}
+                      : 'Focus areas'}
                   </span>
                   <span>
                     {activeItem
