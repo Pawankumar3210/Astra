@@ -98,6 +98,9 @@ export type Portfolio = {
   seo: {
     title: string
     description: string
+    ogImage: string
+    ogImageAlt: string
+    lastModified: string
   }
   /** Confirmed production origin used for deployment metadata. */
   now: {
@@ -190,9 +193,13 @@ export const portfolio: Portfolio = {
     ],
   },
   seo: {
-    title: 'Pawan Kumar G',
+    title: 'Pawan Kumar G. — CSE Student & Full-Stack Developer',
     description:
-      'Personal portfolio of Pawan Kumar G., a CSE student building full-stack products, contributing to open source, and exploring AI/ML. Per Aspera Ad Astra.',
+      'CSE student and developer building full-stack products, contributing to open source, and exploring AI/ML. Explore projects, engineering work, and ways to collaborate.',
+    ogImage: '/og-image.v2.jpg',
+    ogImageAlt:
+      'Pawan Kumar G. portfolio hero with the motto Per Aspera Ad Astra above an Earth horizon.',
+    lastModified: '2026-12-21',
   },
   siteUrl: 'https://pawankumarg.vercel.app',
   resumeUrl: '/pawan-kumar-g-resume.pdf',

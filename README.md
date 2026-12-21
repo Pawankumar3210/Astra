@@ -73,7 +73,7 @@ Project preview images are stored in `public/projects/`:
 - `repowarp.jpg`
 - `entryfy.jpg`
 
-Social preview assets are `public/og-image.jpg` and `public/apple-touch-icon.png`.
+Social preview assets are `public/og-image.v2.jpg` and `public/apple-touch-icon.png`.
 
 The Earth background is `public/astra-earth.jpeg`, supplied for this site.
 
@@ -89,7 +89,7 @@ src/
   App.tsx
 public/             Icons, Earth background, social image, project screenshots
 index.html          Document metadata and theme bootstrap
-vercel.json         Vite build and rewrite configuration
+vercel.json         Vite build, headers, and 404 handling
 ```
 
 ## Deploy on Vercel
@@ -99,9 +99,9 @@ vercel.json         Vite build and rewrite configuration
 3. Use the Vite preset, `npm run build`, and output directory `dist`.
 4. Deploy. No server, database, or environment variables are required.
 
-`vercel.json` includes an SPA rewrite for future client-side routes. Unknown paths render the custom signal-lost page client-side, but the rewrite still returns HTTP 200; a true 404 status requires edge routing or a hosting-platform 404 strategy.
+Unknown paths are served by `public/404.html`, so Vercel returns a real HTTP 404 with noindex metadata instead of a homepage-shaped 200 response.
 
-The production origin is `https://pawankumarg.vercel.app`. Canonical, Open Graph, Twitter, robots, and sitemap URLs are already configured for it. If the domain changes, update `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `siteUrl` in `src/content/portfolio.ts`.
+The production origin and all social copy come from `siteUrl` and `seo` in `src/content/portfolio.ts`. The Vite build generates `index.html`, `robots.txt`, and `sitemap.xml` from that data; change the domain or description there, not in generated files.
 
 ## Content notes
 
