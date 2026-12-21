@@ -11,17 +11,18 @@ export function useInertAppShell(active: boolean) {
     if (!active) return
     const shell = document.querySelector<HTMLElement>('.app-shell')
     if (!shell) return
+    const lockId = id.current
 
     if (locks.size === 0) {
       previousInert = shell.inert
       previousAriaHidden = shell.getAttribute('aria-hidden')
     }
-    locks.add(id.current)
+    locks.add(lockId)
     shell.inert = true
     shell.setAttribute('aria-hidden', 'true')
 
     return () => {
-      locks.delete(id.current)
+      locks.delete(lockId)
       if (locks.size === 0) {
         shell.inert = previousInert
         if (previousAriaHidden === null) shell.removeAttribute('aria-hidden')
