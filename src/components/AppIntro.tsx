@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
+import { useFocusTrap } from '@/hooks/useFocusTrap'
 
 type Phase = 'loading' | 'leaving' | 'done'
 
@@ -20,8 +21,11 @@ export function AppIntro({ onComplete }: AppIntroProps) {
   )
   const [phase, setPhase] = useState<Phase>(reduced ? 'done' : 'loading')
   const [progress, setProgress] = useState(0)
+  const introRef = useRef<HTMLDivElement>(null)
+  const skipRef = useRef<HTMLButtonElement>(null)
 
   useBodyScrollLock(phase !== 'done')
+  useFocusTrap(phase !== 'done', introRef)
 
   useEffect(() => {
     if (phase !== 'loading') return
@@ -56,7 +60,13 @@ export function AppIntro({ onComplete }: AppIntroProps) {
   useEffect(() => {
     if (phase !== 'done') return
     onComplete?.()
+    window.setTimeout(() => document.getElementById('main-content')?.focus(), 0)
   }, [onComplete, phase])
+
+  useEffect(() => {
+    if (phase === 'done') return
+    skipRef.current?.focus()
+  }, [phase])
 
   useEffect(() => {
     if (phase === 'done') return
@@ -79,11 +89,13 @@ export function AppIntro({ onComplete }: AppIntroProps) {
 
   return createPortal(
     <div
+      ref={introRef}
       className={`app-intro${phase === 'leaving' ? ' app-intro--leaving' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="intro-title"
       aria-describedby="intro-status"
+      tabIndex={-1}
     >
       <div className="app-intro__field" aria-hidden="true">
         <span className="app-intro__grid" />
@@ -128,7 +140,7 @@ export function AppIntro({ onComplete }: AppIntroProps) {
 
         <div className="app-intro__footer">
           <span>Per Aspera Ad Astra</span>
-          <button type="button" className="app-intro__skip" onClick={skip}>
+          <button ref={skipRef} type="button" className="app-intro__skip" onClick={skip}>
             Skip intro
           </button>
         </div>

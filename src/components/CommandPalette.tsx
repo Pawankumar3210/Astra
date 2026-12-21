@@ -24,6 +24,7 @@ import { portfolio, publicContact, type Project } from '@/content/portfolio'
 import { useTheme } from '@/context/theme'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
+import { useInertAppShell } from '@/hooks/useInertAppShell'
 import { cn } from '@/lib/cn'
 
 const NAVIGATE_ICONS: Record<string, LucideIcon> = {
@@ -116,6 +117,7 @@ function CommandPaletteDialog({ onClose, onOpenTerminal }: CommandPaletteDialogP
   const [activeIndex, setActiveIndex] = useState(0)
   useBodyScrollLock(true)
   useFocusTrap(true, panelRef)
+  useInertAppShell(true)
 
   const openProject = useCallback(
     (project: Project) => {
@@ -300,6 +302,7 @@ function CommandPaletteDialog({ onClose, onOpenTerminal }: CommandPaletteDialogP
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        tabIndex={-1}
         className="command-palette w-full max-w-xl overflow-hidden rounded-[1.4rem] border border-[var(--border)] shadow-[0_36px_110px_rgba(0,0,0,0.6)]"
       >
         <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">

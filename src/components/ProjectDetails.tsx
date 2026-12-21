@@ -4,6 +4,7 @@ import { ArrowUpRight, X } from 'lucide-react'
 import type { Project } from '@/content/portfolio'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
+import { useInertAppShell } from '@/hooks/useInertAppShell'
 
 type ProjectDetailsProps = {
   project: Project | null
@@ -17,6 +18,7 @@ export function ProjectDetails({ project, closing, onClose }: ProjectDetailsProp
   const lastFocus = useRef<HTMLElement | null>(null)
   useBodyScrollLock(Boolean(project))
   useFocusTrap(Boolean(project), dialogRef)
+  useInertAppShell(Boolean(project))
 
   useEffect(() => {
     if (!project) return
@@ -48,6 +50,7 @@ export function ProjectDetails({ project, closing, onClose }: ProjectDetailsProp
         role="dialog"
         aria-modal="true"
         aria-labelledby="mission-title"
+        tabIndex={-1}
         className="mission-dialog glass max-h-[92svh] w-full max-w-2xl overflow-auto rounded-[1.6rem] p-6 shadow-[var(--shadow)] sm:p-8"
         onClick={(event) => event.stopPropagation()}
       >

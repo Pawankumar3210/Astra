@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { portfolio } from '@/content/portfolio'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
+import { useInertAppShell } from '@/hooks/useInertAppShell'
 import { AUTOCOMPLETE_COMMANDS, runCommand } from '@/lib/terminal'
 import { useTheme } from '@/context/theme'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
@@ -78,6 +80,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
   }, [open])
 
   useBodyScrollLock(open)
+  useInertAppShell(open)
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight })
@@ -133,7 +136,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
     setValue(match)
   }
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open ? (
         <motion.div
@@ -152,6 +155,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
             aria-modal="true"
             aria-labelledby="terminal-title"
             aria-keyshortcuts="Control+J Meta+J"
+            tabIndex={-1}
             className="flex h-[min(680px,86svh)] w-[min(960px,100%)] flex-col overflow-hidden rounded-xl border border-[#294238] bg-[#050c12] text-[#d7efe4] shadow-[0_36px_110px_rgba(0,0,0,0.78)]"
             initial={reduced ? false : { opacity: 0, y: 18, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -251,6 +255,7 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
           </motion.div>
         </motion.div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   )
 }

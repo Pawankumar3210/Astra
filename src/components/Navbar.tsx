@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Menu, Search, X } from 'lucide-react'
 import { portfolio } from '@/content/portfolio'
 import { useActiveSection } from '@/hooks/useActiveSection'
@@ -19,6 +19,11 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
   const ids = useMemo(() => portfolio.nav.map((item) => item.id), [])
   const active = useActiveSection(ids)
 
+  const closeMenu = useCallback((restoreFocus = true) => {
+    setOpen(false)
+    if (restoreFocus) window.setTimeout(() => buttonRef.current?.focus(), 0)
+  }, [])
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
@@ -29,7 +34,7 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') closeMenu()
     }
     const onPointer = (event: PointerEvent) => {
       const target = event.target as Node
@@ -39,7 +44,7 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
         buttonRef.current &&
         !buttonRef.current.contains(target)
       ) {
-        setOpen(false)
+        closeMenu()
       }
     }
     document.addEventListener('keydown', onKey)
@@ -48,7 +53,7 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointer)
     }
-  }, [open])
+  }, [closeMenu, open])
 
   useBodyScrollLock(open)
 
