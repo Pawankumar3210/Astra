@@ -86,6 +86,20 @@ describe('portfolio content', () => {
     expect(portfolio.journey.some((item) => item.id === 'slug')).toBe(true)
   })
 
+  it('keeps mission files internally consistent', () => {
+    const ids = portfolio.projects.map((project) => project.id)
+    const missionIds = portfolio.projects.map((project) => project.missionId)
+    const screenshots = portfolio.projects.map((project) => project.screenshot)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(new Set(missionIds).size).toBe(missionIds.length)
+    expect(new Set(screenshots).size).toBe(screenshots.length)
+    for (const project of portfolio.projects) {
+      expect(project.screenshot).toMatch(/^\/projects\/.+\.(jpg|png|webp)$/)
+      expect(project.shortDescription.length).toBeGreaterThan(0)
+      expect(project.features.length).toBeGreaterThan(0)
+    }
+  })
+
   it('publishes architecture, availability, now, and shortcut data', () => {
     expect(portfolio.owner.availability.length).toBeGreaterThan(0)
     expect(portfolio.now.updated).toBe('December 2026')
