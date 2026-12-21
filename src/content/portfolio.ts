@@ -137,7 +137,7 @@ export const portfolio: Portfolio = {
       "I'm a CSE student and developer exploring full-stack engineering, open source, and AI/ML while building useful digital experiences.",
     availability: 'Available for software engineering internships and early-career roles',
     about: [
-      'I study computer science engineering and spend most of my time building software that people can actually use — resume tools, academic resource platforms, offline utilities, and interfaces for exploring complex data.',
+      'I study computer science engineering and spend most of my time building software that people can actually use — resume tools, academic resource platforms, ticketing systems, offline utilities, and interfaces for satellite-image analysis.',
       'Curiosity is the through-line. I like understanding how a system fits together, then improving the part that is slow, unclear, or unnecessarily complicated. Open source is where that habit meets collaboration: reading other people’s code, shipping a focused contribution, and learning from the review. I also help lead SLUG, Sapthagiri’s libre-software community, where students learn Linux and open-source practice together.',
       'I am still early in the journey. The work here is evidence of practice, not a finished map. Each project is a mission I can point to, defend, and keep iterating on.',
     ],
@@ -156,7 +156,11 @@ export const portfolio: Portfolio = {
       },
       {
         label: 'AI/ML Exploration',
-        detail: 'Applied classification and data analysis in AeroInsight',
+        detail: 'Model training in StratoSense plus classification and analysis in AeroInsight',
+      },
+      {
+        label: 'Automated Testing',
+        detail: 'End-to-end and database-layer coverage in EntryFy',
       },
       {
         label: 'Space Technology',
@@ -165,7 +169,7 @@ export const portfolio: Portfolio = {
     ],
   },
   now: {
-    updated: 'November 2026',
+    updated: 'December 2026',
     items: [
       {
         label: 'Structured DSA practice',
@@ -177,7 +181,11 @@ export const portfolio: Portfolio = {
       },
       {
         label: 'Applied AI/ML',
-        detail: 'Evaluation flows, data analysis, and fallbacks that keep products usable.',
+        detail: 'U-Net cloud segmentation, evaluation flows, and analysis with transparent limits.',
+      },
+      {
+        label: 'Testing discipline',
+        detail: 'E2E and database-layer coverage with documented traceability in EntryFy.',
       },
       {
         label: 'Open-source collaboration',
