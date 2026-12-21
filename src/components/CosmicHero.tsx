@@ -93,6 +93,13 @@ export function CosmicHero({ introReady = true }: { introReady?: boolean }) {
           <motion.p className="prose-narrow mt-4" variants={fade}>
             {portfolio.owner.summary}
           </motion.p>
+          <motion.p
+            className="mt-5 flex flex-wrap items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--accent)]"
+            variants={fade}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            {portfolio.owner.availability}
+          </motion.p>
           <motion.div className="mt-9 flex flex-wrap gap-3" variants={fade}>
             <a href="#projects" className="btn btn-primary">
               Explore My Work
