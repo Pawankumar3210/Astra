@@ -794,6 +794,12 @@ kbd {
   list-style: none;
 }
 
+.journey-path-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .journey-list::before {
   content: '';
   position: absolute;
@@ -2006,11 +2012,14 @@ kbd {
 }
 
 .terminal-input:focus-visible {
-  outline: none;
+  outline: 2px solid #5dffb1;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .terminal-form:focus-within {
-  border-color: color-mix(in srgb, #5dffb1 28%, transparent);
+  border-color: color-mix(in srgb, #5dffb1 60%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #5dffb1 28%, transparent);
 }
 
 .terminal-cursor {
@@ -2138,7 +2147,9 @@ kbd {
 }
 
 .command-palette input:focus-visible {
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* Orbital minimap */

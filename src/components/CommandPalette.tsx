@@ -110,6 +110,7 @@ function CommandPaletteDialog({ onClose, onOpenTerminal }: CommandPaletteDialogP
   const titleId = `command-title-${uid}`
   const inputId = `command-input-${uid}`
   const resultsId = `command-results-${uid}`
+  const statusId = `command-status-${uid}`
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const lastFocus = useRef<HTMLElement | null>(null)
@@ -354,10 +355,11 @@ function CommandPaletteDialog({ onClose, onOpenTerminal }: CommandPaletteDialogP
               }
             }}
             role="combobox"
-            aria-expanded="true"
+            aria-expanded={filtered.length > 0}
             aria-haspopup="listbox"
             aria-autocomplete="list"
             aria-controls={resultsId}
+            aria-describedby={statusId}
             aria-activedescendant={activeOptionId}
             autoComplete="off"
             autoCapitalize="off"
@@ -369,6 +371,11 @@ function CommandPaletteDialog({ onClose, onOpenTerminal }: CommandPaletteDialogP
           <kbd className="command-kbd">esc</kbd>
         </div>
 
+        <span id={statusId} className="sr-only" aria-live="polite">
+          {filtered.length
+            ? `${filtered.length} ${filtered.length === 1 ? 'command' : 'commands'} available`
+            : `No commands match ${query.trim() || 'your search'}`}
+        </span>
         <ul
           id={resultsId}
           role="listbox"

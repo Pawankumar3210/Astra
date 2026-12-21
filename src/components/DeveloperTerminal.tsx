@@ -21,6 +21,7 @@ type DeveloperTerminalProps = {
 export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalProps) {
   const reduced = usePrefersReducedMotion()
   const inputId = useId()
+  const hintId = `${inputId}-hint`
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
@@ -128,6 +129,8 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
     setValue(next < 0 ? '' : history[next])
   }
 
+  const lastLine = lines.at(-1)?.text ?? ''
+
   const completeCommand = () => {
     const query = value.trim().toLowerCase()
     if (!query || query.includes(' ')) return
@@ -195,13 +198,15 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
             <div
               ref={logRef}
               className="min-h-0 flex-1 overflow-auto px-5 py-5 font-mono text-[0.9rem] leading-7 sm:px-6 sm:text-base"
-              aria-live="polite"
             >
               {lines.map((line) => (
                 <p key={line.id} className="whitespace-pre-wrap break-words">
                   {line.text}
                 </p>
               ))}
+              <span className="sr-only" aria-live="polite">
+                {lastLine}
+              </span>
             </div>
 
             <form
@@ -243,12 +248,15 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
                 autoCapitalize="off"
                 autoCorrect="off"
                 spellCheck={false}
-                aria-describedby="terminal-title"
+                aria-describedby={hintId}
               />
               <span className="terminal-cursor" aria-hidden="true" />
             </form>
 
-            <div className="flex shrink-0 items-center justify-between border-t border-white/5 bg-[#09131a] px-4 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#68877a]">
+            <div
+              id={hintId}
+              className="flex shrink-0 items-center justify-between border-t border-white/5 bg-[#09131a] px-4 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#68877a]"
+            >
               <span>ASTRA shell</span>
               <span>tab complete · ↑↓ history · UTF-8</span>
             </div>

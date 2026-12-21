@@ -217,30 +217,32 @@ export function ConstellationTimeline() {
               : `${CATEGORY_META[activeCategory].label} milestones`
           }
         >
-          <svg
-            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--accent)" />
-                <stop offset="48%" stopColor="var(--violet)" />
-                <stop offset="100%" stopColor="var(--accent)" />
-              </linearGradient>
-            </defs>
-            <path d={path} className="journey-path journey-path--aura" />
-            <path d={path} className="journey-path journey-path--guide" />
-            <path
-              d={path}
-              pathLength={1}
-              strokeDasharray="1"
-              strokeDashoffset={1 - (progress.category === activeCategory ? progress.value : 0)}
-              className="journey-path journey-path--trail"
-              style={{ stroke: `url(#${gradientId})` }}
-            />
-            <path d={path} pathLength={1} className="journey-path journey-path--stream" />
-            <path d={path} pathLength={1} className="journey-path journey-path--pulse" />
-          </svg>
+          <li className="journey-path-layer" aria-hidden="true">
+            <svg
+              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="var(--accent)" />
+                  <stop offset="48%" stopColor="var(--violet)" />
+                  <stop offset="100%" stopColor="var(--accent)" />
+                </linearGradient>
+              </defs>
+              <path d={path} className="journey-path journey-path--aura" />
+              <path d={path} className="journey-path journey-path--guide" />
+              <path
+                d={path}
+                pathLength={1}
+                strokeDasharray="1"
+                strokeDashoffset={1 - (progress.category === activeCategory ? progress.value : 0)}
+                className="journey-path journey-path--trail"
+                style={{ stroke: `url(#${gradientId})` }}
+              />
+              <path d={path} pathLength={1} className="journey-path journey-path--stream" />
+              <path d={path} pathLength={1} className="journey-path journey-path--pulse" />
+            </svg>
+          </li>
 
           {filteredMilestones.map((item, index) => {
             const meta = CATEGORY_META[item.category]

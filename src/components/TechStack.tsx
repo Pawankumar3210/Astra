@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import {
   Binary,
   Boxes,
@@ -28,6 +28,20 @@ export function TechStack() {
   const current = portfolio.tech.find((group) => group.id === active) ?? portfolio.tech[0]
   const currentIndex = portfolio.tech.findIndex((group) => group.id === current.id)
   const totalItems = portfolio.tech.reduce((total, group) => total + group.items.length, 0)
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = portfolio.tech.length - 1
+    let next = index
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index === last ? 0 : index + 1
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index === 0 ? last : index - 1
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = last
+    else return
+    event.preventDefault()
+    setActive(portfolio.tech[next].id)
+    tabRefs.current[next]?.focus()
+  }
 
   return (
     <section id="stack" aria-labelledby="stack-heading">
@@ -52,18 +66,25 @@ export function TechStack() {
           </div>
 
           <div className="tech-console__body">
-            <div className="tech-console__rail" role="group" aria-label="Technology groups">
+            <div className="tech-console__rail" role="tablist" aria-label="Technology groups">
               {portfolio.tech.map((group, index) => {
                 const Icon = MODULE_ICONS[group.id] ?? Boxes
                 const isActive = group.id === current.id
                 return (
                   <button
                     key={group.id}
+                    ref={(node) => {
+                      tabRefs.current[index] = node
+                    }}
+                    id={`tech-tab-${group.id}`}
                     type="button"
+                    role="tab"
                     onClick={() => setActive(group.id)}
+                    onKeyDown={(event) => onTabKeyDown(event, index)}
                     className={cn('tech-console__tab', isActive && 'tech-console__tab--active')}
-                    aria-pressed={isActive}
+                    aria-selected={isActive}
                     aria-controls="tech-module-panel"
+                    tabIndex={isActive ? 0 : -1}
                   >
                     <span className="tech-console__tab-index" aria-hidden="true">
                       {String(index + 1).padStart(2, '0')}
@@ -80,9 +101,10 @@ export function TechStack() {
 
             <div
               id="tech-module-panel"
+              role="tabpanel"
+              aria-labelledby={`tech-tab-${current.id}`}
               className="tech-console__display"
-              aria-live="polite"
-              aria-atomic="true"
+              tabIndex={0}
             >
               <div key={current.id} className="tech-console__content">
                 <div className="tech-console__display-head">
