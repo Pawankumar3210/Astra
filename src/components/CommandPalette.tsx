@@ -25,6 +25,7 @@ import { useTheme } from '@/context/theme'
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useInertAppShell } from '@/hooks/useInertAppShell'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { cn } from '@/lib/cn'
 
 const NAVIGATE_ICONS: Record<string, LucideIcon> = {
@@ -106,6 +107,7 @@ type CommandPaletteDialogProps = Pick<CommandPaletteProps, 'onClose' | 'onOpenTe
 
 function CommandPaletteDialog({ onClose, onOpenTerminal }: CommandPaletteDialogProps) {
   const { theme, toggleTheme } = useTheme()
+  const reduced = usePrefersReducedMotion()
   const uid = useId().replace(/:/g, '')
   const titleId = `command-title-${uid}`
   const inputId = `command-input-${uid}`
@@ -232,18 +234,18 @@ function CommandPaletteDialog({ onClose, onOpenTerminal }: CommandPaletteDialogP
       },
       {
         id: 'secret-warp',
-        label: 'Engage warp drive',
+        label: reduced ? 'Warp drive unavailable' : 'Engage warp drive',
         group: 'Secret',
-        hint: 'Easter egg',
+        hint: reduced ? 'Reduced motion' : 'Easter egg',
         keywords: ['warp', 'konami', 'orbit', 'secret', 'easter egg'],
         Icon: Zap,
         secret: true,
         run: () => {
-          window.dispatchEvent(new CustomEvent('astra:warp'))
+          if (!reduced) window.dispatchEvent(new CustomEvent('astra:warp'))
         },
       },
     ]
-  }, [onClose, onOpenTerminal, openProject, theme, toggleTheme])
+  }, [onClose, onOpenTerminal, openProject, reduced, theme, toggleTheme])
 
   const normalizedQuery = query.trim().toLowerCase()
   const filtered = useMemo(

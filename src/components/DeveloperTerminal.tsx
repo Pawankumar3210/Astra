@@ -105,6 +105,14 @@ export function DeveloperTerminal({ open, onOpen, onClose }: DeveloperTerminalPr
     }
     if (result.type === 'effect') {
       if (result.effect === 'theme-toggle') toggleTheme()
+      if (result.effect === 'warp' && reduced) {
+        setLines((current) => [
+          ...current,
+          { id: lineId.current++, text: `› ${command}` },
+          { id: lineId.current++, text: 'Warp drive is disabled while reduced motion is on.' },
+        ])
+        return
+      }
       if (result.effect === 'warp') {
         window.dispatchEvent(new CustomEvent('astra:warp'))
       }
