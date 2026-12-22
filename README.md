@@ -17,12 +17,12 @@ ASTRA is a static React site built around a cinematic orbital interface: a theme
 ## Features
 
 - Dark/light theme with system preference detection and `localStorage` persistence
-- Seven sections: Home, About, Projects, Tech Stack, Journey, Trajectory, Contact
+- Seven sections: Home, About, Projects, Tech Stack, Journey, Focus, Contact
 - Real screenshots and verified public links for StratoSense, ResuMint, Ghost Reader, Wisdom Vault, DoxDock, RepoWarp, and EntryFy
 - Accessible project dialogs with focus trapping and Escape-to-close
 - Typed hero motto, smooth section navigation with an arrival scan, and reduced-motion fallbacks
 - Animated contact orbit with label-only GitHub, LinkedIn, and Email channels
-- Scroll-lit constellation journey with education, open source, hackathon, milestone, and future markers
+- Scroll-lit constellation journey with education, projects, open source, hackathons, learning, and future markers
 - Journey category filters that redraw the active constellation path
 - Interactive tech-stack console with channel-based context instead of invented skill meters
 - Organization Lead role at Sapthagiri Libre-Software Users Group (SLUG), reflected in About and Journey
@@ -109,5 +109,5 @@ The production origin and all social copy come from `siteUrl` and `seo` in `src/
 - The public LinkedIn URL is `https://www.linkedin.com/in/pawan-kumar-g/`.
 - EntryFy has no public demo URL in the repository metadata; its mission file links to the repository and its screenshot comes from the project’s documented local demo captures.
 - StratoSense has no public hosting yet, so its mission file links to the repository rather than a live demo. Its reported IoU and Dice values come from the project README's measured 38-Cloud test results.
-- Project repositories, live demos, and the ten DoxDock pull requests were checked when the content was written.
-- The site has no analytics, backend, or third-party data collection. Theme preference is the only persisted browser value.
+- Project repositories, live demos, and the ten DoxDock pull requests were last verified on 2026-12-21. LinkedIn profile checks may return HTTP 999 to automated requests.
+- The site has no analytics or first-party backend. Theme preference is stored locally in your browser, and Google Fonts are loaded from Google-hosted font services.

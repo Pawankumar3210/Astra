@@ -90,8 +90,8 @@ export function FutureTrajectory() {
               title="Future focus"
             />
             <p className="prose-narrow mt-5">
-              These are directions of study, not completed achievements. Each one is a destination
-              marker on a line I am still drawing.
+              These are the directions I want to grow into next. Each one is a destination I am
+              actively working toward.
             </p>
 
             <div className="horizon-map-wrap">
@@ -238,7 +238,7 @@ export function FutureTrajectory() {
                   })}
 
                   <text x="28" y="306" className="horizon-map__axis-label">
-                    Horizon / not yet flown
+                    Horizon / in progress
                   </text>
                   <text x="492" y="306" textAnchor="end" className="horizon-map__axis-label">
                     Destination markers

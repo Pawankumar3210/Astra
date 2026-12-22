@@ -209,7 +209,7 @@ export const portfolio: Portfolio = {
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'stack', label: 'Tech Stack', href: '#stack' },
     { id: 'journey', label: 'Journey', href: '#journey' },
-    { id: 'trajectory', label: 'Trajectory', href: '#trajectory' },
+    { id: 'trajectory', label: 'Focus', href: '#trajectory' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ],
   projects: [
@@ -721,6 +721,7 @@ export const portfolio: Portfolio = {
       shortLabel: 'Data',
       description:
         'I want a firmer grasp of how larger datasets are stored, queried, and turned into interfaces people can trust.',
+      related: 'AeroInsight is the current data-analysis experiment.',
     },
     {
       id: 'oss',
@@ -739,8 +740,8 @@ export const portfolio: Portfolio = {
     },
   ],
   contact: {
-    heading: 'Have an idea worth exploring?',
-    body: "I'm always interested in learning, building meaningful projects, and connecting with people who enjoy turning ideas into reality.",
+    heading: 'Let’s build something useful',
+    body: "I'm open to internships, early-career roles, and collaborations on software that solves real problems.",
     channels: [
       {
         id: 'github',

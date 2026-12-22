@@ -49,8 +49,8 @@ export function TechStack() {
         <SectionHeading
           id="stack-heading"
           kicker="04 · Instrumentation"
-          title="A practical stack, not a catalogue"
-          description="Grouped by how I have used them, with the working context for each. Select a channel to inspect the tools and the work behind them. There are no invented skill meters here."
+          title="A practical stack"
+          description="Grouped by how I have used them, with the working context for each. Select a channel to inspect the tools and the work behind them."
         />
 
         <div className="tech-console mt-12">

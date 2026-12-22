@@ -102,10 +102,10 @@ export function CosmicHero({ introReady = true }: { introReady?: boolean }) {
           </motion.p>
           <motion.div className="mt-9 flex flex-wrap gap-3" variants={fade}>
             <a href="#projects" className="btn btn-primary">
-              Explore My Work
+              View projects
             </a>
             <a href="#journey" className="btn btn-ghost">
-              My Journey
+              See the journey
             </a>
           </motion.div>
         </motion.div>
