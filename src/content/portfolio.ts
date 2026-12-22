@@ -136,23 +136,23 @@ export const portfolio: Portfolio = {
       "I'm a CSE student and developer exploring full-stack engineering, open source, and AI/ML while building useful digital experiences.",
     availability: 'Available for software engineering internships and early-career roles',
     about: [
-      'I study computer science engineering and spend most of my time building software that people can actually use — resume tools, academic resource platforms, ticketing systems, offline utilities, and interfaces for satellite-image analysis.',
-      'Curiosity is the through-line. I like understanding how a system fits together, then improving the part that is slow, unclear, or unnecessarily complicated. Open source is where that habit meets collaboration: reading other people’s code, shipping a focused contribution, and learning from the review. I also help lead SLUG, Sapthagiri’s libre-software community, where students learn Linux and open-source practice together.',
-      'I am still early in the journey. The work here is evidence of practice, not a finished map. Each project is a mission I can point to, defend, and keep iterating on.',
+        'I study computer science engineering and spend most of my time building software that people can actually use — resume tools, academic resource platforms, ticketing systems, offline utilities, and interfaces for satellite-image analysis.',
+      'Curiosity is the through-line. I like understanding how a system fits together, then improving the part that is slow, unclear, or unnecessarily complicated. Open source is where that habit meets collaboration: reading other people’s code, shipping a focused contribution, and learning from review. I also serve as Organization Lead at SLUG, Sapthagiri’s libre-software community, where students learn Linux and open-source practice together.',
+      'The work here is evidence of practice. Each project is a mission I can point to, defend, and keep improving.',
     ],
     identityLabels: [
       {
         label: 'Full-Stack Development',
         detail: 'React, Next.js, and client-side product work',
       },
-      {
-        label: 'Open Source',
-        detail: 'Contributions to DoxDock and public repositories',
-      },
-      {
-        label: 'Community Leadership',
-        detail: 'Organization Lead at Sapthagiri Libre-Software Users Group (SLUG)',
-      },
+        {
+          label: 'Open Source',
+          detail: 'Ten merged DoxDock pull requests and public repositories',
+        },
+        {
+          label: 'Community Leadership',
+          detail: 'Organization Lead at Sapthagiri Libre-Software Users Group (SLUG)',
+        },
       {
         label: 'AI/ML Exploration',
         detail: 'Model training in StratoSense plus classification and analysis in AeroInsight',
@@ -236,7 +236,7 @@ export const portfolio: Portfolio = {
       features: [
         'Four-band 16-bit Landsat input with explicit band-order and nodata validation',
         'U-Net trained and evaluated on the real 38-Cloud dataset with scene-level splits',
-        'Valid-pixel scene-average IoU 0.6959 and Dice 0.7952 on the 20 official test scenes',
+        'Valid-pixel scene-average IoU 0.6959 and Dice 0.7952 on the 20 official test scenes (0.40 threshold)',
         'FastAPI prediction service with thresholds, image previews, and five export formats',
         'React workspace with zoom, comparison slider, coverage analytics, and session history',
         'Documented limitations: no calibrated probabilities, no shadow modelling, no public hosting yet',
@@ -263,7 +263,7 @@ export const portfolio: Portfolio = {
         'Students often need a clean, ATS-readable resume quickly, without creating accounts or uploading personal documents to unknown servers.',
       solution:
         'ResuMint keeps editing, preview, and export on the client. People can build, import, and download a professional resume without login, ads, or watermarks.',
-      role: 'Built with Team Udbhav. Work spans product design, the builder experience, and client-side export flows.',
+      role: 'Built with Team Udbhav. I contributed to the builder experience, product design, and client-side export flows.',
       featured: false,
       technologies: [
         'Next.js',
@@ -339,7 +339,7 @@ export const portfolio: Portfolio = {
         'Course materials for a semester are usually scattered across chats, drives, and unofficial folders, which makes them hard to search and keep current.',
       solution:
         'Wisdom Vault organizes subjects and documents in one interface, with search, in-browser PDF viewing, and an admin workflow for uploads — backed by Supabase.',
-      role: 'Built with Team Udbhav. Listed as chief architect on the project README, with focus on structure and the student-facing interface.',
+      role: 'Built with Team Udbhav. I owned the data model and the student-facing interface, and I am listed as chief architect in the project README.',
       featured: false,
       technologies: ['React', 'Supabase', 'PostgreSQL', 'Framer Motion', 'Vercel'],
       features: [
@@ -372,7 +372,7 @@ export const portfolio: Portfolio = {
         'DoxDock runs merge, split, compress, conversion, and related tools entirely in the browser. I contributed focused image and document utilities on top of that privacy-first foundation.',
       role: 'Open-source contributor to DoxDock. Public pull requests added new client-side document and image tools on the privacy-first, in-browser foundation.',
       featured: false,
-      technologies: ['JavaScript', 'Browser APIs', 'PWA', 'pdf.js'],
+      technologies: ['React', 'JavaScript', 'Browser APIs', 'PWA', 'pdf.js'],
       features: [
         'Client-side document and image processing',
         'No file uploads and no account requirement',
@@ -480,7 +480,7 @@ export const portfolio: Portfolio = {
         'Event registration, payment confirmation, ticket delivery, and door check-in are often split across tools, which makes overbooking, duplicate scans, and unclear attendee state hard to control.',
       solution:
         'EntryFy handles discovery, booking, simulated payments, QR ticketing, and organizer check-in in one Next.js and Supabase system. Business rules are enforced in the database, and the project ships with documented test plans, traceability, and automated coverage.',
-      role: 'Built as a five-member Software Testing mini-project, with work across the product flow, database rules, and test evidence.',
+      role: 'Built as a five-member Software Testing mini-project. I contributed to the product flow, database rules, and automated test evidence.',
       featured: false,
       technologies: [
         'Next.js',
@@ -516,9 +516,9 @@ export const portfolio: Portfolio = {
       title: 'Programming Languages',
       shortTitle: 'Languages',
       items: [
-        { name: 'JavaScript', context: 'Application logic across ResuMint, Wisdom Vault, and DoxDock.' },
-        { name: 'TypeScript', context: 'Typed product and data flows in ResuMint, AeroInsight, RepoWarp, and EntryFy.' },
-        { name: 'Python', context: 'Model training and evaluation in StratoSense, data analysis in AeroInsight, and FastAPI services.' },
+        { name: 'JavaScript', context: 'Application logic across ResuMint, Wisdom Vault, DoxDock, and browser-side utilities.' },
+        { name: 'TypeScript', context: 'Typed product and data flows in ResuMint, Ghost Reader, AeroInsight, RepoWarp, and EntryFy.' },
+        { name: 'Python', context: 'Model training and evaluation in StratoSense, Ghost Reader services, and AeroInsight analysis.' },
         { name: 'HTML & CSS', context: 'Semantic structure and custom visual systems.' },
       ],
     },
@@ -527,8 +527,8 @@ export const portfolio: Portfolio = {
       title: 'Frontend Development',
       shortTitle: 'Frontend',
       items: [
-        { name: 'React', context: 'Component architecture across StratoSense, ResuMint, Wisdom Vault, and RepoWarp.' },
-        { name: 'Next.js', context: 'ResuMint and EntryFy app routing, theming, and product workflows.' },
+        { name: 'React', context: 'Component architecture across StratoSense, ResuMint, Ghost Reader, Wisdom Vault, DoxDock, and RepoWarp.' },
+        { name: 'Next.js', context: 'ResuMint, Ghost Reader, and EntryFy app routing, theming, and product workflows.' },
         { name: 'Tailwind CSS', context: 'Design-token-driven layouts and theming.' },
         { name: 'Framer Motion', context: 'Restrained motion in product and portfolio interfaces.' },
         { name: 'Three.js / React Three Fiber', context: '3D commit history in RepoWarp.' },
@@ -540,7 +540,7 @@ export const portfolio: Portfolio = {
       shortTitle: 'Backend',
       items: [
         { name: 'Supabase', context: 'Auth, Postgres, storage, and row-level security for Wisdom Vault and EntryFy.' },
-        { name: 'FastAPI', context: 'Prediction, threshold recompute, metrics, and export endpoints in StratoSense.' },
+        { name: 'FastAPI', context: 'Prediction and export endpoints in StratoSense, and extraction/OCR services in Ghost Reader.' },
         { name: 'Apache Spark SQL', context: 'Airline review analytics in AeroInsight.' },
         { name: 'REST APIs', context: 'Integrating data services into frontend applications.' },
       ],
@@ -560,7 +560,7 @@ export const portfolio: Portfolio = {
       items: [
         { name: 'Git & GitHub', context: 'Version control, public repositories, and pull-request based work.' },
         { name: 'Vite', context: 'Fast local development and static builds for ASTRA and RepoWarp.' },
-        { name: 'Vercel', context: 'Deployment for ResuMint, Wisdom Vault, and RepoWarp.' },
+        { name: 'Vercel', context: 'Deployment for ResuMint, Ghost Reader, Wisdom Vault, RepoWarp, and ASTRA.' },
         { name: 'Playwright / Vitest', context: 'End-to-end and database-layer test coverage for EntryFy.' },
         { name: 'npm', context: 'Package management and project scripts.' },
       ],
@@ -572,6 +572,8 @@ export const portfolio: Portfolio = {
       items: [
         { name: 'Data structures & algorithms', context: 'Ongoing practice in a public DSA repository.' },
         { name: 'Client-side architecture', context: 'Privacy-preserving apps that run without a custom backend.' },
+        { name: 'IndexedDB / browser storage', context: 'Local-first reading library, notes, and backups in Ghost Reader.' },
+        { name: 'OCR / PDF tooling', context: 'Text extraction and image OCR in Ghost Reader and DoxDock.' },
       ],
     },
     {
@@ -610,7 +612,7 @@ export const portfolio: Portfolio = {
       period: 'Aug 2026 – Sep 2026',
       title: 'DoxDock open-source contributions',
       description:
-        'Contributed client-side image and document utilities to DoxDock, including collage, palette extraction, OCR, converters, and a document scanner.',
+        'Shipped ten merged client-side image and document utilities to DoxDock, including collage, palette extraction, OCR, converters, and a document scanner.',
       category: 'opensource',
       href: 'https://github.com/mithun-srinivas/DoxDock/pulls?q=is%3Apr+author%3APawankumar3210',
     },
@@ -673,7 +675,7 @@ export const portfolio: Portfolio = {
       period: 'Nov 2026 – Dec 2026',
       title: 'EntryFy event ticketing platform',
       description:
-        'Built a five-member Software Testing mini-project for event registration, QR ticketing, role-based workflows, and documented automated test evidence.',
+        'Delivered an event registration and ticketing platform as a five-member Software Testing mini-project, including QR check-in, role-based workflows, and automated test evidence.',
       category: 'project',
       href: 'https://github.com/Pawankumar3210/Entryfy',
     },
