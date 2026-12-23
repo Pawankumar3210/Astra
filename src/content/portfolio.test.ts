@@ -101,8 +101,8 @@ describe('portfolio content', () => {
     }
   })
 
-  it('publishes architecture, availability, now, and shortcut data', () => {
-    expect(portfolio.owner.availability.length).toBeGreaterThan(0)
+  it('publishes architecture, now, and shortcut data', () => {
+    expect(portfolio.seo.title).toBe('Pawan Kumar G')
     expect(portfolio.now.updated).toBe('December 2026')
     expect(portfolio.now.items.length).toBeGreaterThanOrEqual(3)
     expect(portfolio.paletteShortcut).toBe('Ctrl/⌘ + K')
