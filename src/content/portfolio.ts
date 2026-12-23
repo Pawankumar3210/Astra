@@ -91,7 +91,6 @@ export type Portfolio = {
     title: string
     greeting: string
     summary: string
-    availability: string
     about: string[]
     identityLabels: IdentityLabel[]
   }
@@ -134,7 +133,6 @@ export const portfolio: Portfolio = {
     greeting: "Hi, I'm Pawan Kumar G.",
     summary:
       "I'm a CSE student and developer exploring full-stack engineering, open source, and AI/ML while building useful digital experiences.",
-    availability: 'Available for software engineering internships and early-career roles',
     about: [
         'I study computer science engineering and spend most of my time building software that people can actually use — resume tools, academic resource platforms, ticketing systems, offline utilities, and interfaces for satellite-image analysis.',
       'Curiosity is the through-line. I like understanding how a system fits together, then improving the part that is slow, unclear, or unnecessarily complicated. Open source is where that habit meets collaboration: reading other people’s code, shipping a focused contribution, and learning from review. I also serve as Organization Lead at SLUG, Sapthagiri’s libre-software community, where students learn Linux and open-source practice together.',
@@ -193,7 +191,7 @@ export const portfolio: Portfolio = {
     ],
   },
   seo: {
-    title: 'Pawan Kumar G. — CSE Student & Full-Stack Developer',
+    title: 'Pawan Kumar G',
     description:
       'CSE student and developer building full-stack products, contributing to open source, and exploring AI/ML. Explore projects, engineering work, and ways to collaborate.',
     ogImage: '/og-image.v2.jpg',
@@ -741,7 +739,7 @@ export const portfolio: Portfolio = {
   ],
   contact: {
     heading: 'Let’s build something useful',
-    body: "I'm open to internships, early-career roles, and collaborations on software that solves real problems.",
+    body: "I'm always interested in learning, building meaningful projects, and connecting with people who enjoy turning ideas into reality.",
     channels: [
       {
         id: 'github',
