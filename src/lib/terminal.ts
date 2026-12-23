@@ -71,7 +71,6 @@ export function runCommand(
         type: 'output',
         lines: wrap(`${data.owner.name} — ${data.owner.title}`, [
           data.owner.summary,
-          data.owner.availability,
           data.motto,
         ]),
       }
