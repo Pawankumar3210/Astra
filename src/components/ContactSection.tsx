@@ -20,10 +20,6 @@ export function ContactSection() {
                 title={portfolio.contact.heading}
               />
               <p className="prose-narrow mt-5">{portfolio.contact.body}</p>
-              <p className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--accent)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-                {portfolio.owner.availability}
-              </p>
             </div>
 
             <div className="contact-signal xl:col-start-2 xl:row-span-2 xl:row-start-1" aria-hidden="true">
